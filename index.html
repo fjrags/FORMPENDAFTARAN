@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Lomba - Isra Mi'raj & Milad RISMA</title>
+    <style>
+        /* --- CSS TEMA HIJAU EMAS (PREMIUM) --- */
+        :root {
+            --hijau-tua: #14532d;   
+            --hijau-utama: #16a34a; 
+            --kuning: #facc15;      
+            --putih: #ffffff;       
+            --abu-muda: #f0fdf4;    
+        }
+
+        html { scroll-behavior: smooth; } 
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--putih); color: #333; line-height: 1.6; overflow-x: hidden; }
+        
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--hijau-tua);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-bottom: 3px solid var(--kuning);
+            width: 100%;
+            height: 80px;
+        }
+
+        .navbar-brand { display: flex; align-items: center; text-decoration: none; }
+        
+        .navbar-logo {
+            width: 45px; height: 45px; margin-right: 12px;
+            background: white; border-radius: 50%; padding: 4px; object-fit: contain;
+        }
+
+        .navbar-text-group { display: flex; flex-direction: column; }
+        .navbar-text { color: var(--putih); font-weight: 800; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .navbar-subtext { font-size: 0.75rem; color: var(--kuning); font-weight: 600; }
+
+        /* MENU LINK (DESKTOP) */
+        .nav-links { list-style: none; display: flex; gap: 20px; }
+        .nav-links li a {
+            color: var(--putih); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            transition: 0.3s; padding: 5px 10px; border-radius: 5px;
+        }
+        .nav-links li a:hover { background: rgba(255,255,255,0.1); color: var(--kuning); }
+
+        /* --- BURGER MENU (MOBILE) --- */
+        .burger { display: none; cursor: pointer; }
+        .burger div { width: 25px; height: 3px; background-color: var(--putih); margin: 5px; transition: all 0.3s ease; }
+
+        /* --- RESPONSIVE (HP) --- */
+        @media (max-width: 768px) { 
+            body { overflow-x: hidden; }
+            .burger { display: block; }
+            .nav-links {
+                position: absolute; right: 0; height: 92vh; top: 80px;
+                background-color: var(--hijau-tua); display: flex; flex-direction: column;
+                align-items: center; width: 60%; transform: translateX(100%);
+                transition: transform 0.5s ease-in; border-left: 3px solid var(--kuning); padding-top: 50px;
+            }
+            .nav-links li { margin-bottom: 30px; opacity: 0; }
+            .nav-links li a { font-size: 1.2rem; }
+            .nav-active { transform: translateX(0%); }
+            @keyframes navLinkFade { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+            .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .toggle .line2 { opacity: 0; }
+            .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+            
+            h1 { font-size: 1.8rem !important; } 
+            header { padding: 80px 20px !important; }
+        }
+
+        /* --- HEADER BACKGROUND PATTERN ISLAMI (UPDATE DI SINI) --- */
+        header {
+            width: 100%; display: block; text-align: center; 
+            padding: 120px 20px; 
+            
+            /* OPSI B: GUNAKAN WARNA DASAR HIJAU TUA + PATTERN TRANSPARAN */
+            background-color: var(--hijau-tua); 
+            /* Ini URL pattern islami halus (arabesque) */
+            background-image: url('https://www.transparenttextures.com/patterns/arabesque.png');
+            /* Biarkan patternnya berulang memenuhi area */
+            background-repeat: repeat;
+            
+            border-bottom: 5px solid var(--kuning); 
+            border-radius: 0 0 50px 50px; 
+            margin-bottom: 50px; 
+            color: var(--putih); 
+            box-shadow: 0 10px 30px rgba(20, 83, 45, 0.4);
+            position: relative;
+        }
+
+        /* Efek Hiasan Tambahan (Opsional - biar makin kerasa patternnya) */
+        header::before {
+            content: '';
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            /* Gradient halus biar bagian bawah agak gelap dikit */
+            background: linear-gradient(to bottom, rgba(20, 83, 45, 0.2), rgba(20, 83, 45, 0.8));
+            border-radius: 0 0 50px 50px;
+            pointer-events: none;
+        }
+
+        h1 { 
+            font-size: 3rem; margin-bottom: 20px; font-weight: 800; 
+            text-transform: uppercase; line-height: 1.2; 
+            text-shadow: 0px 4px 10px rgba(0,0,0,0.5);
+            position: relative; z-index: 2;
+        }
+        
+        p.subtitle { 
+            color: var(--kuning); font-weight: 700; 
+            background: rgba(0, 0, 0, 0.5); 
+            padding: 10px 30px; border-radius: 50px; 
+            display: inline-block; margin-top: 10px; 
+            font-size: 1.2rem; letter-spacing: 1px;
+            border: 1px solid rgba(250, 204, 21, 0.5);
+            backdrop-filter: blur(5px);
+            position: relative; z-index: 2;
+        }
+
+        /* --- CONTAINER --- */
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px 20px 20px; }
+        section { scroll-margin-top: 100px; padding-bottom: 40px; border-bottom: 1px solid #eee; margin-bottom: 40px; }
+        section:last-child { border-bottom: none; }
+        .section-title { text-align: center; color: var(--hijau-tua); margin-bottom: 30px; font-size: 2rem; font-weight: 800; position: relative; display: inline-block; width: 100%; }
+        
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--kuning); margin: 10px auto 0; border-radius: 2px; }
+
+        /* CARD GRID */
+        .lomba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
+        .card-lomba {
+            background: var(--putih); padding: 30px 20px; border-radius: 15px; text-align: center; 
+            border: 2px solid #e2e8f0; transition: 0.3s; position: relative;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .card-lomba:hover { transform: translateY(-5px); border-color: var(--hijau-utama); box-shadow: 0 10px 25px rgba(22, 163, 74, 0.15); }
+        .icon-lomba { font-size: 3.5rem; display: block; margin-bottom: 10px; }
+        .card-lomba h3 { color: var(--hijau-tua); font-weight: 700; margin-bottom: 5px; min-height: 50px; display: flex; align-items: center; justify-content: center; }
+        .btn-card {
+            background: var(--hijau-utama); color: white; padding: 12px; border-radius: 8px; 
+            border: none; cursor: pointer; font-weight: bold; width: 100%; transition: 0.3s;
+        }
+        .btn-card:hover { background: var(--kuning); color: var(--hijau-tua); }
+
+        /* SYARAT & KETENTUAN */
+        .sk-box { background: #f0fdf4; padding: 30px; border-left: 6px solid #facc15; border-radius: 15px; }
+        .rule-block { margin-bottom: 30px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 20px; }
+        .rule-block:last-child { border-bottom: none; margin-bottom: 0; }
+        .rule-title { color: var(--hijau-tua); font-size: 1.3rem; margin-bottom: 10px; font-weight: 800; }
+        .rule-subtitle { font-weight: bold; color: #059669; margin-top: 10px; display: block; margin-bottom: 5px; }
+        .sk-box ul { padding-left: 20px; color: #333; list-style-type: circle; }
+        .sk-box li { margin-bottom: 5px; }
+
+        /* INFO SECTION */
+        .info-box {
+            background: var(--hijau-tua); color: white; padding: 30px; border-radius: 15px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;
+        }
+        .info-item h3 { color: var(--kuning); margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; }
+        .info-item p { font-size: 0.95rem; margin-bottom: 5px; opacity: 0.9; }
+        .contact-link { color: var(--kuning); text-decoration: none; font-weight: bold; font-size: 1.1rem; transition: 0.3s; }
+        .contact-link:hover { color: white; text-decoration: underline; }
+
+        /* MODAL POP UP */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 9999;
+            display: none; justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-content {
+            background: white; width: 100%; max-width: 500px; padding: 30px; border-radius: 20px;
+            border-top: 8px solid var(--hijau-utama); position: relative;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: #94a3b8; }
+        
+        /* FORM */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 700; color: var(--hijau-tua); }
+        input, select, textarea { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 8px; outline: none; }
+        input:focus, select:focus, textarea:focus { border-color: var(--hijau-utama); }
+        button.btn-submit { width: 100%; padding: 15px; background: var(--kuning); color: var(--hijau-tua); border: none; border-radius: 8px; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+
+        /* BACK TO TOP */
+        #btnBackToTop {
+            display: none; position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+            border: none; outline: none; background-color: var(--kuning); color: var(--hijau-tua);
+            cursor: pointer; padding: 15px; border-radius: 50%; font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: 0.4s; width: 55px; height: 55px;
+            align-items: center; justify-content: center;
+        }
+        #btnBackToTop:hover { background-color: var(--hijau-utama); color: white; transform: translateY(-5px); }
+
+        /* FOOTER */
+        footer { text-align: center; margin-top: 50px; background-color: var(--hijau-tua); color: var(--putih); padding: 30px 20px; border-top: 5px solid var(--kuning); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <button onclick="scrollToTop()" id="btnBackToTop" title="Kembali ke Atas">⬆</button>
+
+    <nav class="navbar">
+        <a href="#beranda" class="navbar-brand">
+            <img src="assets/logo.jpg" alt="Logo" class="navbar-logo">
+            <div class="navbar-text-group">
+                <span class="navbar-text">RISMA AL-MUHAJIRIN</span>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#beranda" onclick="tutupMenuMobile()">Beranda</a></li>
+            <li><a href="#lomba" onclick="tutupMenuMobile()">Lomba</a></li>
+            <li><a href="#syarat" onclick="tutupMenuMobile()">Syarat</a></li>
+            <li><a href="#info" onclick="tutupMenuMobile()">Info</a></li>
+        </ul>
+
+        <div class="burger" onclick="navSlide()">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <header id="beranda">
+        <h1>PENDAFTARAN LOMBA</h1>
+        <p class="subtitle">"Mempererat Ukhuwah, Menggali Potensi Islami"</p>
+    </header>
+
+    <div class="container">
+
+        <section id="lomba">
+            <h2 class="section-title">Pilih Kategori Lomba</h2>
+            <div class="lomba-grid">
+                <div class="card-lomba">
+                    <div><span class="icon-lomba">🎨</span><h3>Lomba Mewarnai</h3><p>Max Usia 9 Tahun</p></div>
+                    <button class="btn-card" onclick="bukaModal('Lomba Mewarnai')">Daftar Sekarang</button>
+                </div>
+                <div class="card-lomba">
+                    <div><span class="icon-lomba">✏️</span><h3>Lomba Menggambar</h3><p>Max Usia 14 Tahun</p></div>
+                    <button class="btn-card" onclick="bukaModal('Lomba Menggambar')">Daftar Sekarang</button>
+                </div>
+                <div class="card-lomba">
+                    <div><span class="icon-lomba">🕌</span><h3>Lomba Adzan</h3><p>Laki-laki (Max 14 Tahun)</p><p>30 KUOTA</p></div>
+                    <button class="btn-card" onclick="bukaModal('Lomba Adzan')">Daftar Sekarang</button>
+                </div>
+                <div class="card-lomba">
+                    <div><span class="icon-lomba">🎤</span><h3>Nasyid Shalawat</h3><p>Ibu-ibu (Perwakilan RT)</p></div>
+                    <button class="btn-card" onclick="bukaModal('Nasyid Shalawat Ibu-ibu')">Daftar Sekarang</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="syarat">
+            <h2 class="section-title">📜 Syarat & Ketentuan</h2>
+            <div class="sk-box">
+                <div class="rule-block">
+                    <h3 class="rule-title">A. Lomba Mewarnai</h3>
+                    <span class="rule-subtitle">Syarat Peserta:</span>
+                    <ul>
+                        <li>Terbuka untuk laki-laki dan perempuan maksimal usia 9 tahun.</li>
+                        <li>Peserta membawa peralatan mewarnai dan meja kecil sendiri.</li>
+                        <li>Peserta wajib mendaftar ulang sebelum lomba dimulai.</li>
+                        <li>Berbusana muslim sopan dan rapi.</li>
+                    </ul>
+                    <span class="rule-subtitle">Ketentuan Lomba:</span>
+                    <ul>
+                        <li>Kertas gambar disediakan panitia.</li>
+                        <li>Durasi: 1 jam (tepat waktu).</li>
+                        <li>Tidak boleh dibantu orang tua/wali.</li>
+                        <li>Wajib menjaga ketertiban.</li>
+                    </ul>
+                    <span class="rule-subtitle">Kriteria Penilaian:</span>
+                    <ul>
+                        <li>Kerapian dan kebersihan.</li>
+                        <li>Komposisi dan harmoni warna.</li>
+                        <li>Kreativitas.</li>
+                        <li>Teknik pewarnaan.</li>
+                    </ul>
+                </div>
+
+                <div class="rule-block">
+                    <h3 class="rule-title">B. Lomba Menggambar</h3>
+                    <span class="rule-subtitle">Syarat Peserta:</span>
+                    <ul>
+                        <li>Terbuka untuk laki-laki dan perempuan maksimal usia 14 tahun.</li>
+                        <li>Peserta membawa peralatan menggambar dan meja kecil sendiri.</li>
+                        <li>Peserta wajib mendaftar ulang sebelum lomba dimulai.</li>
+                        <li>Berbusana muslim sopan dan rapi.</li>
+                    </ul>
+                    <span class="rule-subtitle">Ketentuan Lomba:</span>
+                    <ul>
+                        <li>Kertas gambar disediakan panitia.</li>
+                        <li>Tema: <strong>Masjid</strong>.</li>
+                        <li>Durasi: 1 jam (tepat waktu).</li>
+                        <li>Peserta tidak boleh dibantu oleh siapapun.</li>
+                    </ul>
+                    <span class="rule-subtitle">Kriteria Penilaian:</span>
+                    <ul>
+                        <li>Kerapian gambar.</li>
+                        <li>Kesesuaian tema.</li>
+                        <li>Kreativitas.</li>
+                    </ul>
+                </div>
+
+                <div class="rule-block">
+                    <h3 class="rule-title">C. Lomba Adzan</h3>
+                    <span class="rule-subtitle">Syarat Peserta:</span>
+                    <ul>
+                        <li>Hanya 30 peserta.</li>
+                        <li>Peserta laki-laki maksimal usia 14 tahun.</li>
+                        <li>Adzan: <strong>Adzan Subuh</strong>.</li>
+                        <li>Berbusana muslim sopan dan rapi.</li>
+                    </ul>
+                    <span class="rule-subtitle">Ketentuan Lomba:</span>
+                    <ul>
+                        <li>Wajib daftar ulang. Dipanggil 3x tidak hadir = diskualifikasi.</li>
+                        <li>Nada bebas. Tidak ada pengulangan jika salah ucap.</li>
+                    </ul>
+                    <span class="rule-subtitle">Kriteria Penilaian:</span>
+                    <ul>
+                        <li>Makhraj dan tajwid.</li>
+                        <li>Irama dan suara.</li>
+                        <li>Adab dan kerapian.</li>
+                        <li>Penjiwaan / penghayatan.</li>
+                    </ul>
+                </div>
+
+                <div class="rule-block">
+                    <h3 class="rule-title">D. Lomba Nasyid Shalawat Ibu-ibu</h3>
+                    <span class="rule-subtitle">Syarat Peserta:</span>
+                    <ul>
+                        <li>Minimal 10 peserta ibu-ibu (Murni warga RT setempat).</li>
+                        <li>Hadir 15-30 menit sebelum lomba.</li>
+                    </ul>
+                    <span class="rule-subtitle">Ketentuan Lomba:</span>
+                    <ul>
+                        <li>1 shalawat wajib + 1 bebas.</li>
+                        <li>Durasi maks 15 menit.</li>
+                        <li>Tanpa teks. Setor judul max <strong>29 Januari 2026</strong>.</li>
+                    </ul>
+                    <span class="rule-subtitle">Kriteria Penilaian:</span>
+                    <ul>
+                        <li>Vokal, Harmonisasi, Penampilan, Kreativitas.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="info">
+            <h2 class="section-title">ℹ️ Info Acara</h2>
+            <div class="info-box">
+                <div class="info-item">
+                    <h3>📍 Lokasi Acara</h3>
+                    <p>Masjid Al-Muhajirin</p>
+                    <p>Masjid Al-Muhajirin Blok P RW09, Kel. Binong, Kec. Curug, Kab. Tangerang 15810</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>📅 Waktu Pelaksanaan</h3>
+                    <p>Sabtu, 31 Januari 2026</p>
+                    <p>Pukul: 09:00 pagi - Selesai</p>
+                    <p style="font-size: 0.8rem; margin-top: 10px; color: #facc15;">*Diharapkan hadir tepat waktu</p>
+                </div>
+                
+                <div class="info-item">
+                    <h3>📞 Narahubung (CP)</h3>
+                    <div style="margin-bottom: 15px;">
+                        <p style="margin-bottom: 0;"><strong>M.Zarkasih</strong></p>
+                        <a href="https://wa.me/6285603532958" class="contact-link">0856-0353-2958</a>
+                    </div>
+                    <div>
+                        <p style="margin-bottom: 0;"><strong>Aulia Mulyana Fitri</strong></p>
+                        <a href="https://wa.me/6283890797433" class="contact-link">0838-9079-7433</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="modal-overlay" id="modalForm">
+        <div class="modal-content">
+            <span class="close-btn" onclick="tutupModal()">&times;</span>
+            <h2 style="text-align: center; color: var(--hijau-tua); margin-bottom: 20px;">📋 Form Pendaftaran</h2>
+            <form onsubmit="kirimWA(event)">
+                <div class="form-group"><label>Nama Lengkap / Nama Tim</label><input type="text" id="nama" required></div>
+                <div class="form-group" style="display:flex; gap:10px;">
+                    <div style="flex:1;"><label>Usia (Thn)</label><input type="number" id="usia" placeholder="9"></div>
+                    <div style="flex:1;"><label>Kelas / Asal RT</label><input type="text" id="kelas" placeholder="5 SD / RT 02" required></div>
+                </div>
+                <div class="form-group"><label>Alamat Lengkap</label><textarea id="alamat" rows="2" required></textarea></div>
+                <div class="form-group"><label>Nomor WA (Aktif)</label><input type="number" id="wa" required></div>
+                <div class="form-group">
+                    <label>Kategori Lomba</label>
+                    <select id="kategori" required>
+                        <option value="">-- Pilih --</option>
+                        <option value="Lomba Mewarnai">🎨 Lomba Mewarnai</option>
+                        <option value="Lomba Menggambar">✏️ Lomba Menggambar</option>
+                        <option value="Lomba Adzan">🕌 Lomba Adzan</option>
+                        <option value="Nasyid Shalawat Ibu-ibu">🎤 Nasyid Shalawat Ibu-ibu</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Lanjut ke WhatsApp 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>&copy; 2025 RISMA Al-Muhajirin</footer>
+
+    <script>
+        // --- SCRIPT NAVBAR MOBILE ---
+        const navSlide = () => {
+            const burger = document.querySelector('.burger');
+            const nav = document.querySelector('.nav-links');
+            const navLinks = document.querySelectorAll('.nav-links li');
+
+            // Toggle Nav
+            nav.classList.toggle('nav-active');
+            
+            // Burger Animation
+            burger.classList.toggle('toggle');
+
+            // Animate Links
+            navLinks.forEach((link, index) => {
+                if (link.style.animation) {
+                    link.style.animation = '';
+                } else {
+                    link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                }
+            });
+        }
+
+        // Tutup menu kalau link diklik
+        const tutupMenuMobile = () => {
+            const nav = document.querySelector('.nav-links');
+            const burger = document.querySelector('.burger');
+            if(nav.classList.contains('nav-active')) {
+                nav.classList.remove('nav-active');
+                burger.classList.remove('toggle');
+                const navLinks = document.querySelectorAll('.nav-links li');
+                navLinks.forEach(link => { link.style.animation = ''; });
+            }
+        }
+
+        // --- SCRIPT BACK TO TOP ---
+        const mybutton = document.getElementById("btnBackToTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                mybutton.style.display = "flex";
+            } else {
+                mybutton.style.display = "none";
+            }
+        };
+        function scrollToTop() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        // --- SCRIPT MODAL FORM ---
+        function bukaModal(jenis) {
+            document.getElementById('modalForm').style.display = 'flex';
+            if(jenis) document.getElementById('kategori').value = jenis;
+        }
+        function tutupModal() {
+            document.getElementById('modalForm').style.display = 'none';
+        }
+        window.onclick = function(e) {
+            if(e.target == document.getElementById('modalForm')) tutupModal();
+        }
+
+        function kirimWA(e) {
+            e.preventDefault();
+            // GANTI NOMOR WA ADMIN DI SINI
+            const noAdmin = "6283890797433"; 
+            
+            const nama = document.getElementById('nama').value;
+            const usia = document.getElementById('usia').value;
+            const kelas = document.getElementById('kelas').value;
+            const alamat = document.getElementById('alamat').value;
+            const wa = document.getElementById('wa').value;
+            const lomba = document.getElementById('kategori').value;
+
+            const pesan = `Assalamualaikum Admin, daftar lomba!%0A%0A` + 
+                          `👤 Nama: ${nama}%0A` +
+                          `🎂 Usia: ${usia}%0A` +
+                          `🏠 Kelas/RT: ${kelas}%0A` +
+                          `📍 Alamat: ${alamat}%0A` +
+                          `📱 WA: ${wa}%0A` +
+                          `🏆 Kategori: ${lomba}%0A`;
+            
+            window.open(`https://wa.me/${noAdmin}?text=${pesan}`, '_blank');
+        }
+    </script>
+</body>
+</html>
