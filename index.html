@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Pendaftaran Lomba - Isra Mi'raj & Milad RISMA</title>
     <style>
         /* --- CSS TEMA HIJAU EMAS (PREMIUM) --- */
@@ -32,7 +32,7 @@
             height: 80px;
         }
 
-        .navbar-brand { display: flex; align-items: center; text-decoration: none; }
+        .navbar-brand { display: flex; align-items: center; text-decoration: none; z-index: 1001; }
         
         .navbar-logo {
             width: 45px; height: 45px; margin-right: 12px;
@@ -52,43 +52,56 @@
         .nav-links li a:hover { background: rgba(255,255,255,0.1); color: var(--kuning); }
 
         /* --- BURGER MENU (MOBILE) --- */
-        .burger { display: none; cursor: pointer; }
+        .burger { display: none; cursor: pointer; z-index: 1002; } /* Z-index tinggi biar bisa diklik */
         .burger div { width: 25px; height: 3px; background-color: var(--putih); margin: 5px; transition: all 0.3s ease; }
 
-        /* --- RESPONSIVE (HP) --- */
+        /* --- RESPONSIVE NAVBAR & MENU (FIXED) --- */
         @media (max-width: 768px) { 
-            body { overflow-x: hidden; }
             .burger { display: block; }
+            
             .nav-links {
-                position: absolute; right: 0; height: 92vh; top: 80px;
-                background-color: var(--hijau-tua); display: flex; flex-direction: column;
-                align-items: center; width: 60%; transform: translateX(100%);
-                transition: transform 0.5s ease-in; border-left: 3px solid var(--kuning); padding-top: 50px;
+                position: fixed; /* Ganti absolute jadi fixed biar nempel layar */
+                right: 0; 
+                top: 0;
+                height: 100vh; /* Full tinggi layar */
+                background-color: var(--hijau-tua);
+                display: flex; 
+                flex-direction: column;
+                justify-content: center; /* Tengah vertikal */
+                align-items: center; 
+                width: 70%; /* Lebar 70% aja biar gak kegedean */
+                transform: translateX(100%);
+                transition: transform 0.4s ease-in-out;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.3); /* Bayangan biar misah sama konten */
+                z-index: 1001;
             }
-            .nav-links li { margin-bottom: 30px; opacity: 0; }
-            .nav-links li a { font-size: 1.2rem; }
+
+            .nav-links li { margin: 20px 0; opacity: 0; }
+            .nav-links li a { font-size: 1.2rem; display: block; width: 100%; text-align: center;}
+            
             .nav-active { transform: translateX(0%); }
+            
+            /* Animasi Fade In */
             @keyframes navLinkFade { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+            
+            /* Animasi Burger jadi X */
             .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
             .toggle .line2 { opacity: 0; }
             .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
             
-            h1 { font-size: 1.8rem !important; } 
-            header { padding: 80px 20px !important; }
+            /* Font Header di HP */
+            h1 { font-size: 1.8rem !important; margin-bottom: 10px !important; } 
+            header { padding: 80px 20px 60px 20px !important; }
+            .navbar-text { font-size: 0.9rem; }
         }
 
-        /* --- HEADER BACKGROUND PATTERN ISLAMI (UPDATE DI SINI) --- */
+        /* --- HEADER BACKGROUND --- */
         header {
             width: 100%; display: block; text-align: center; 
             padding: 120px 20px; 
-            
-            /* OPSI B: GUNAKAN WARNA DASAR HIJAU TUA + PATTERN TRANSPARAN */
             background-color: var(--hijau-tua); 
-            /* Ini URL pattern islami halus (arabesque) */
             background-image: url('https://www.transparenttextures.com/patterns/arabesque.png');
-            /* Biarkan patternnya berulang memenuhi area */
             background-repeat: repeat;
-            
             border-bottom: 5px solid var(--kuning); 
             border-radius: 0 0 50px 50px; 
             margin-bottom: 50px; 
@@ -97,14 +110,10 @@
             position: relative;
         }
 
-        /* Efek Hiasan Tambahan (Opsional - biar makin kerasa patternnya) */
         header::before {
-            content: '';
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            /* Gradient halus biar bagian bawah agak gelap dikit */
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(to bottom, rgba(20, 83, 45, 0.2), rgba(20, 83, 45, 0.8));
-            border-radius: 0 0 50px 50px;
-            pointer-events: none;
+            border-radius: 0 0 50px 50px; pointer-events: none;
         }
 
         h1 { 
@@ -130,11 +139,10 @@
         section { scroll-margin-top: 100px; padding-bottom: 40px; border-bottom: 1px solid #eee; margin-bottom: 40px; }
         section:last-child { border-bottom: none; }
         .section-title { text-align: center; color: var(--hijau-tua); margin-bottom: 30px; font-size: 2rem; font-weight: 800; position: relative; display: inline-block; width: 100%; }
-        
         .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--kuning); margin: 10px auto 0; border-radius: 2px; }
 
-        /* CARD GRID */
-        .lomba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
+        /* CARD GRID (RESPONSIVE) */
+        .lomba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; } /* Minmax dinaikin dikit biar card gak gepeng */
         .card-lomba {
             background: var(--putih); padding: 30px 20px; border-radius: 15px; text-align: center; 
             border: 2px solid #e2e8f0; transition: 0.3s; position: relative;
@@ -168,25 +176,40 @@
         .contact-link { color: var(--kuning); text-decoration: none; font-weight: bold; font-size: 1.1rem; transition: 0.3s; }
         .contact-link:hover { color: white; text-decoration: underline; }
 
-        /* MODAL POP UP */
+        /* --- MODAL POP UP (RESPONSIVE FIX) --- */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 9999;
-            display: none; justify-content: center; align-items: center; padding: 20px;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 9999;
+            display: none; justify-content: center; align-items: center; padding: 10px; /* Padding luar kecil */
         }
         .modal-content {
-            background: white; width: 100%; max-width: 500px; padding: 30px; border-radius: 20px;
+            background: white; width: 100%; max-width: 500px; 
+            padding: 30px; border-radius: 20px;
             border-top: 8px solid var(--hijau-utama); position: relative;
-            max-height: 90vh; overflow-y: auto;
+            max-height: 90vh; overflow-y: auto; /* Biar bisa discroll kalau HP pendek */
         }
         .close-btn { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: #94a3b8; }
         
-        /* FORM */
+        /* FORM INPUT RESPONSIVE */
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 5px; font-weight: 700; color: var(--hijau-tua); }
-        input, select, textarea { width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 8px; outline: none; }
+        input, select, textarea { 
+            width: 100%; padding: 12px; border: 2px solid #cbd5e1; 
+            border-radius: 8px; outline: none; 
+            font-size: 16px; /* Mencegah Zoom Otomatis di iPhone */
+        }
         input:focus, select:focus, textarea:focus { border-color: var(--hijau-utama); }
+        
         button.btn-submit { width: 100%; padding: 15px; background: var(--kuning); color: var(--hijau-tua); border: none; border-radius: 8px; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+
+        /* RESPONSIVE MODAL DI HP KECIL */
+        @media (max-width: 600px) {
+            .modal-content {
+                padding: 20px; /* Kurangi padding biar muat */
+                width: 95%; /* Lebar hampir full */
+            }
+            .sk-box { padding: 20px; } /* Padding syarat dikurangi */
+        }
 
         /* BACK TO TOP */
         #btnBackToTop {
@@ -247,7 +270,7 @@
                     <button class="btn-card" onclick="bukaModal('Lomba Menggambar')">Daftar Sekarang</button>
                 </div>
                 <div class="card-lomba">
-                    <div><span class="icon-lomba">🕌</span><h3>Lomba Adzan</h3><p>Laki-laki (Max 14 Tahun)</p><p>30 KUOTA</p></div>
+                    <div><span class="icon-lomba">🕌</span><h3>Lomba Adzan</h3><p>Laki-laki (Max 14 Tahun)</p><p>Hanya 30 Kuota</p></div>
                     <button class="btn-card" onclick="bukaModal('Lomba Adzan')">Daftar Sekarang</button>
                 </div>
                 <div class="card-lomba">
