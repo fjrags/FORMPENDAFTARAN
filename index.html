@@ -266,7 +266,21 @@
             <div class="info-box">
                 <div class="info-item"><h3>📍 Lokasi Acara</h3><p>Masjid Al-Muhajirin</p><p>Masjid Al-Muhajirin Blok P RW09, Kel. Binong, Kec. Curug, Kab. Tangerang 15810</p></div>
                 <div class="info-item"><h3>📅 Waktu Pelaksanaan</h3><p>Sabtu, 31 Januari 2026</p><p>Pukul: 09:00 pagi - Selesai</p><p style="font-size: 0.8rem; margin-top: 10px; color: #facc15;">*Diharapkan hadir tepat waktu</p></div>
-                <div class="info-item"><h3>📞 Narahubung (CP)</h3><div style="margin-bottom: 15px;"><p style="margin-bottom: 0;"><strong>M.Zarkasih</strong></p><a href="https://wa.me/6285603532958" class="contact-link">0856-0353-2958</a></div><div><p style="margin-bottom: 0;"><strong>Aulia Mulyana Fitri</strong></p><a href="https://wa.me/6283890797433" class="contact-link">0838-9079-7433</a></div></div>
+                <div class="info-item">
+                    <h3>📞 Narahubung (CP)</h3>
+                    <div style="margin-bottom: 15px;">
+                        <p style="margin-bottom: 0;"><strong>M.Zarkasih</strong></p>
+                        <a href="https://wa.me/6285603532958" class="contact-link">0856-0353-2958</a>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <p style="margin-bottom: 0;"><strong>Aulia Mulyana Fitri</strong></p>
+                        <a href="https://wa.me/6283890797433" class="contact-link">0838-9079-7433</a>
+                    </div>
+                    <div>
+                        <p style="margin-bottom: 0;"><strong>Siti Masitoh</strong></p>
+                        <a href="https://wa.me/6285711489903" class="contact-link">0857-1148-9903</a>
+                    </div>
+                </div>
             </div>
         </section>
     </div>
@@ -327,6 +341,7 @@
     <script>
         // === KONFIGURASI LINK (HANYA BUTUH SATU URL UNTUK SEMUA LOMBA) ===
         const scriptURL = 'https://script.google.com/macros/s/AKfycbzLaspi1M-avL-lxBwR79Qo9V1AnPvSec5Dcv6ezLjnzp5aKyxmsLQbhw15wyChmr5XyQ/exec'; 
+        // Mengubah noAdmin ke salah satu nomor yang baru diupdate
         const noAdmin = "6283890797433"; 
         
         const form = document.forms['submit-to-google-sheet'];
@@ -389,6 +404,7 @@
                        (isTahsin ? '' : `📍 Alamat: ${alamat}\n`) + 
                        `📱 WA: ${wa}`;
             
+            // Mengarahkan WA ke noAdmin yang sudah diset di konfigurasi
             const urlWA = `https://wa.me/${noAdmin}?text=${encodeURIComponent(textWA)}`;
 
             // Reset Form
